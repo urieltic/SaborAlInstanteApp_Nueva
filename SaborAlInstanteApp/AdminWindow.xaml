@@ -5,141 +5,167 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:SaborAlInstanteApp"
         mc:Ignorable="d"
-        Title="Panel de Control - Administrador" Height="600" Width="820" Background="#FFF3E0">
+        Title="Panel de Control - Administrador" Height="750" Width="850" Background="#FFF3E0">
 
-    <Grid Margin="15">
+    <Grid Margin="10">
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="1.2*"/>
+            <ColumnDefinition Width="1.3*"/>
             <ColumnDefinition Width="1*"/>
         </Grid.ColumnDefinitions>
 
-        <Grid Grid.Column="0" Margin="5">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="*"/>
-            </Grid.RowDefinitions>
+        <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="5">
+            <StackPanel Margin="0,0,10,0">
 
-            <Border Grid.Row="0" Background="White" CornerRadius="10" Padding="15" Margin="0,0,0,10">
-                <StackPanel>
+                <Border Background="White" CornerRadius="10" Padding="15" Margin="0,0,0,12">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,15">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
 
-                    <Grid Margin="0,0,0,15">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
+                            <Image x:Name="imgLogoRestaurante" 
+                                   Source="pack://application:,,,/Imagenes/logo.png" 
+                                   Width="50" Height="50" Grid.Column="0" Margin="0,0,12,0" 
+                                   Stretch="Uniform" VerticalAlignment="Center"/>
 
-                        <Image x:Name="imgLogoRestaurante" 
-                               Source="pack://application:,,,/Imagenes/logo.png" 
-                               Width="50" 
-                               Height="50" 
-                               Grid.Column="0" 
-                               Margin="0,0,12,0" 
-                               Stretch="Uniform" 
-                               VerticalAlignment="Center"/>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock Text="Sabor Al Instante" FontSize="20" FontWeight="Bold" Foreground="#E65100"/>
+                                <TextBlock Text="⚡ Rápido y Delicioso • Sabor y Pasión" FontSize="11" FontWeight="SemiBold" Foreground="#795548" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </Grid>
 
-                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                            <TextBlock Text="Sabor Al Instante" FontSize="20" FontWeight="Bold" Foreground="#E65100"/>
-                            <TextBlock Text="⚡ Rápido y Delicioso • Sabor y Pasión" FontSize="11" FontWeight="SemiBold" Foreground="#795548" Margin="0,2,0,0"/>
-                        </StackPanel>
-                    </Grid>
+                        <Separator Background="#FFE0B2" Margin="0,0,0,12"/>
 
-                    <Separator Background="#FFE0B2" Margin="0,0,0,12"/>
+                        <Grid Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="90"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Nombre:" VerticalAlignment="Center" FontSize="13" FontWeight="Bold" Foreground="#5D4037"/>
+                            <TextBox x:Name="txtNombre" Height="28" FontSize="14" VerticalContentAlignment="Center" Grid.Column="1"/>
+                        </Grid>
 
-                    <Grid Margin="0,0,0,8">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="90"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-                        <TextBlock Text="Nombre:" VerticalAlignment="Center" FontSize="13" FontWeight="Bold" Foreground="#5D4037" Grid.Column="0"/>
-                        <TextBox x:Name="txtNombre" Height="28" FontSize="14" VerticalContentAlignment="Center" Grid.Column="1"/>
-                    </Grid>
+                        <Grid Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="90"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Precio ($):" VerticalAlignment="Center" FontSize="13" FontWeight="Bold" Foreground="#5D4037"/>
+                            <TextBox x:Name="txtPrecio" Height="28" FontSize="14" VerticalContentAlignment="Center" Grid.Column="1"/>
+                        </Grid>
 
-                    <Grid Margin="0,0,0,8">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="90"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-                        <TextBlock Text="Precio ($):" VerticalAlignment="Center" FontSize="13" FontWeight="Bold" Foreground="#5D4037" Grid.Column="0"/>
-                        <TextBox x:Name="txtPrecio" Height="28" FontSize="14" VerticalContentAlignment="Center" Grid.Column="1"/>
-                    </Grid>
+                        <Grid Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="90"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Tiempo (min):" VerticalAlignment="Center" FontSize="13" FontWeight="Bold" Foreground="#5D4037"/>
+                            <TextBox x:Name="txtTiempo" Height="28" FontSize="14" VerticalContentAlignment="Center" Grid.Column="1"/>
+                        </Grid>
 
-                    <Grid Margin="0,0,0,8">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="90"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-                        <TextBlock Text="Tiempo (min):" VerticalAlignment="Center" FontSize="13" FontWeight="Bold" Foreground="#5D4037" Grid.Column="0"/>
-                        <TextBox x:Name="txtTiempo" Height="28" FontSize="14" VerticalContentAlignment="Center" Grid.Column="1"/>
-                    </Grid>
+                        <Grid Margin="0,0,0,15">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="90"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="URL Imagen:" VerticalAlignment="Center" FontSize="13" FontWeight="Bold" Foreground="#5D4037"/>
+                            <TextBox x:Name="txtImagen" Height="28" FontSize="14" VerticalContentAlignment="Center" Grid.Column="1"/>
+                        </Grid>
 
-                    <Grid Margin="0,0,0,15">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="90"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-                        <TextBlock Text="URL Imagen:" VerticalAlignment="Center" FontSize="13" FontWeight="Bold" Foreground="#5D4037" Grid.Column="0"/>
-                        <TextBox x:Name="txtImagen" Height="28" FontSize="14" VerticalContentAlignment="Center" Grid.Column="1"/>
-                    </Grid>
-
-                    <Button x:Name="btnGuardar" Content="💾 Guardar en Menú" Background="#2E7D32" Foreground="White" FontSize="14" FontWeight="Bold" Padding="8" Click="btnGuardar_Click"/>
-                </StackPanel>
-            </Border>
-
-            <Border Grid.Row="1" Background="White" CornerRadius="10" Padding="15" Margin="0,5,0,0">
-                <DockPanel>
-                    <TextBlock Text="📺 Monitoreo de Cocina" DockPanel.Dock="Top" FontSize="16" FontWeight="Bold" Foreground="#5D4037" Margin="0,0,0,8"/>
-                    <Button x:Name="btnActualizarCocina" Content="🔄 Actualizar Órdenes" DockPanel.Dock="Bottom" Background="#D84315" Foreground="White" FontWeight="Bold" Padding="6" Click="btnActualizarCocina_Click" Margin="0,8,0,0"/>
-
-                    <DataGrid x:Name="dgPedidosCocina" AutoGenerateColumns="False" Background="White" RowHeight="32" GridLinesVisibility="Horizontal" IsReadOnly="True" RowBackground="#FFF3E0" AlternatingRowBackground="White" BorderBrush="#FFE0B2">
-                        <DataGrid.Columns>
-                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="35"/>
-                            <DataGridTextColumn Header="Mesa" Binding="{Binding Mesa}" Width="50"/>
-                            <DataGridTextColumn Header="Orden / Pedido" Binding="{Binding ContenidoPedido}" Width="*"/>
-                            <DataGridTextColumn Header="Hora" Binding="{Binding HoraPedido, StringFormat=\{0:HH:mm\}}" Width="70"/>
-
-                            <DataGridTemplateColumn Header="Acción" Width="75">
-                                <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <Button Content="Despachar" Background="#D84315" Foreground="White" FontSize="11" FontWeight="Bold" Padding="4,2" Click="BtnEliminarPedido_Click" CommandParameter="{Binding Id}"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellTemplate>
-                            </DataGridTemplateColumn>
-                        </DataGrid.Columns>
-                    </DataGrid>
-                </DockPanel>
-            </Border>
-        </Grid>
-
-        <Border Grid.Column="1" Background="#FFE0B2" CornerRadius="10" Padding="15" Margin="5">
-            <Grid>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="*"/>
-                    <RowDefinition Height="Auto"/>
-                </Grid.RowDefinitions>
-
-                <StackPanel Grid.Row="0" Margin="0,0,0,10">
-                    <TextBlock Text="📈 Generador de Códigos QR" FontSize="18" FontWeight="Bold" Foreground="#5D4037" Margin="0,0,0,3"/>
-                </StackPanel>
-
-                <Grid Grid.Row="1" Margin="0,0,0,12">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="50"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
-                    <TextBlock Text="Mesa:" VerticalAlignment="Center" FontSize="14" FontWeight="Bold" Foreground="#5D4037" Grid.Column="0"/>
-                    <TextBox x:Name="txtNumeroMesa" Height="30" FontSize="14" VerticalContentAlignment="Center" Grid.Column="1" Margin="0,0,5,0"/>
-                    <Button x:Name="btnGenerarQR" Content="✨ Generar QR" Background="#D84315" Foreground="White" FontWeight="Bold" Padding="12,0" Grid.Column="2" Click="btnGenerarQR_Click"/>
-                </Grid>
-
-                <Border Grid.Row="2" Background="White" BorderBrush="#D84315" BorderThickness="2" CornerRadius="8" Margin="0,0,0,12" Padding="10">
-                    <Image x:Name="imgQR" Stretch="Uniform" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                        <Button x:Name="btnGuardar" Content="💾 Guardar en Menú" Background="#2E7D32" Foreground="White" FontSize="14" FontWeight="Bold" Padding="8" Click="btnGuardar_Click"/>
+                    </StackPanel>
                 </Border>
 
-                <Button x:Name="btnAbrirMenuCliente" Grid.Row="3" Content="📱 Abrir Menú Simulando Mesa" Background="#E65100" Foreground="White" FontSize="13" FontWeight="Bold" Padding="8" Click="btnAbrirMenuCliente_Click"/>
-            </Grid>
-        </Border>
+                <Border Background="White" CornerRadius="10" Padding="15" Margin="0,0,0,12">
+                    <DockPanel>
+                        <TextBlock Text="🍔 Control del Menú Digital" DockPanel.Dock="Top" FontSize="16" FontWeight="Bold" Foreground="#E65100" Margin="0,0,0,8"/>
+                        <DataGrid x:Name="dgMenuAdmin" AutoGenerateColumns="False" Background="White" Height="160" GridLinesVisibility="Horizontal" IsReadOnly="True" RowBackground="#FFF3E0" AlternatingRowBackground="White" BorderBrush="#FFE0B2">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="30"/>
+                                <DataGridTextColumn Header="Nombre" Binding="{Binding Nombre}" Width="*"/>
+                                <DataGridTextColumn Header="Precio" Binding="{Binding Precio, StringFormat=\{0:C\}}" Width="60"/>
+                                <DataGridTextColumn Header="Estado" Binding="{Binding Estado}" Width="75"/>
+                                <DataGridTemplateColumn Header="Acciones" Width="135">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal">
+                                                <Button Content="💤 Estado" Background="#FF90A4AE" Foreground="Black" FontSize="11" FontWeight="Bold" Padding="4,2" Margin="0,0,4,0" Click="BtnAlternarEstado_Click" CommandParameter="{Binding Id}"/>
+                                                <Button Content="❌ Borrar" Background="#FFE53935" Foreground="White" FontSize="11" FontWeight="Bold" Padding="4,2" Click="BtnEliminarPlatillo_Click" CommandParameter="{Binding Id}"/>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </DockPanel>
+                </Border>
+
+                <Border Background="White" CornerRadius="10" Padding="15">
+                    <DockPanel>
+                        <TextBlock Text="📺 Monitoreo de Cocina" DockPanel.Dock="Top" FontSize="16" FontWeight="Bold" Foreground="#5D4037" Margin="0,0,0,8"/>
+                        <Button x:Name="btnActualizarCocina" Content="🔄 Actualizar Órdenes" DockPanel.Dock="Bottom" Background="#D84315" Foreground="White" FontWeight="Bold" Padding="6" Click="btnActualizarCocina_Click" Margin="0,8,0,0"/>
+
+                        <DataGrid x:Name="dgPedidosCocina" AutoGenerateColumns="False" Background="White" Height="180" GridLinesVisibility="Horizontal" IsReadOnly="True" RowBackground="#FFF3E0" AlternatingRowBackground="White" BorderBrush="#FFE0B2">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="35"/>
+                                <DataGridTextColumn Header="Mesa" Binding="{Binding Mesa}" Width="50"/>
+
+                                <DataGridTemplateColumn Header="Orden / Pedido" Width="*">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding ContenidoPedido}" TextWrapping="Wrap" VerticalAlignment="Center" Padding="5" FontSize="12" FontWeight="SemiBold"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+
+                                <DataGridTextColumn Header="Hora" Binding="{Binding HoraPedido, StringFormat=\{0:HH:mm\}}" Width="70"/>
+                                <DataGridTemplateColumn Header="Acción" Width="75">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Button Content="Despachar" Background="#D84315" Foreground="White" FontSize="11" FontWeight="Bold" Padding="4,2" Click="BtnEliminarPedido_Click" CommandParameter="{Binding Id}"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </DockPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="5">
+            <Border Background="#FFE0B2" CornerRadius="10" Padding="15" Margin="0,0,10,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Margin="0,0,0,10">
+                        <TextBlock Text="📈 Generador de Códigos QR" FontSize="18" FontWeight="Bold" Foreground="#5D4037" Margin="0,0,0,3"/>
+                    </StackPanel>
+
+                    <Grid Grid.Row="1" Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="50"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Mesa:" VerticalAlignment="Center" FontSize="14" FontWeight="Bold" Foreground="#5D4037" Grid.Column="0"/>
+                        <TextBox x:Name="txtNumeroMesa" Height="30" FontSize="14" VerticalContentAlignment="Center" Grid.Column="1" Margin="0,0,5,0"/>
+                        <Button x:Name="btnGenerarQR" Content="✨ Generar QR" Background="#D84315" Foreground="White" FontWeight="Bold" Padding="12,0" Grid.Column="2" Click="btnGenerarQR_Click"/>
+                    </Grid>
+
+                    <Border Grid.Row="2" Background="White" BorderBrush="#D84315" BorderThickness="2" CornerRadius="8" Margin="0,0,0,12" Padding="10" Height="300">
+                        <Image x:Name="imgQR" Stretch="Uniform" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                    </Border>
+
+                    <Button x:Name="btnAbrirMenuCliente" Grid.Row="3" Content="📱 Abrir Menú Simulando Mesa" Background="#E65100" Foreground="White" FontSize="13" FontWeight="Bold" Padding="8" Click="btnAbrirMenuCliente_Click"/>
+                </Grid>
+            </Border>
+        </ScrollViewer>
     </Grid>
 </Window>
