@@ -9,7 +9,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Remove="Imagenes\logo.png" />
   </ItemGroup>
 
   <ItemGroup>
